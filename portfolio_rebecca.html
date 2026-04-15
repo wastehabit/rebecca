@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ana Rebecca Bartelt | Information & Knowledge Specialist</title>
+    <meta name="description" content="Information specialist with 8+ years in content classification, metadata management, archival science, and knowledge organization. Open to remote international opportunities.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --bg-card: rgba(255,255,255,0.04);
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1a6;
+            --text-dim: #6e6e73;
+            --accent: #f5f5f7;
+            --border: rgba(255,255,255,0.08);
+            --gradient-warm: linear-gradient(135deg, #d4a574 0%, #c4956a 50%, #8b6f4e 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Canvas animation */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: rgba(0,0,0,0.7);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1rem;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .header-nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        .header-nav a:hover {
+            color: var(--text-primary);
+        }
+
+        .header-cta {
+            padding: 8px 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            color: var(--text-primary) !important;
+            font-weight: 500 !important;
+            transition: all 0.3s !important;
+            font-size: 0.85rem;
+        }
+
+        .header-cta:hover {
+            background: var(--text-primary);
+            color: var(--bg-primary) !important;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 5% 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 7vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            max-width: 900px;
+            margin-bottom: 24px;
+            background: linear-gradient(to bottom right, #ffffff, #a1a1a6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 28px;
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .hero-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(255,255,255,0.15);
+        }
+
+        .hero-cta svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s;
+        }
+
+        .hero-cta:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* Sections */
+        .section {
+            padding: 100px 5%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            line-height: 1.6;
+            margin-bottom: 60px;
+        }
+
+        /* Cards grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        .card-tag {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
+
+        .card-period {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Impact metrics */
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 60px;
+        }
+
+        .metric-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .metric-card:hover {
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #fff, #a1a1a6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-top: 4px;
+        }
+
+        /* Case studies */
+        .case-study {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 48px;
+            margin-bottom: 24px;
+            transition: all 0.4s;
+        }
+
+        .case-study:hover {
+            border-color: rgba(255,255,255,0.12);
+        }
+
+        .case-number {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .case-study h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
+
+        .case-study-subtitle {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            margin-bottom: 24px;
+        }
+
+        .case-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .case-block {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .case-block h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-dim);
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .case-block p, .case-block li {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .case-block ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .case-block li {
+            padding: 4px 0;
+        }
+
+        .case-block li::before {
+            content: '→ ';
+            color: var(--text-dim);
+        }
+
+        .case-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .case-tag {
+            background: rgba(255,255,255,0.06);
+            color: var(--text-secondary);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .case-tag.tool {
+            border: 1px solid rgba(255,255,255,0.1);
+            background: transparent;
+        }
+
+        /* Metrics bars */
+        .metric-bar-row {
+            margin-bottom: 16px;
+        }
+
+        .metric-bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .metric-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .metric-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #fff, #a1a1a6);
+            border-radius: 3px;
+            transition: width 1.5s ease;
+        }
+
+        /* Before/After interactive */
+        .before-after-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .ba-panel {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            overflow: hidden;
+        }
+
+        .ba-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 16px;
+            background: rgba(255,255,255,0.03);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .ba-header .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .ba-content {
+            padding: 20px;
+            min-height: 180px;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.75rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .ba-content.before-content {
+            color: #ff453a;
+            opacity: 0.7;
+        }
+
+        .ba-content.after-content {
+            color: #30d158;
+        }
+
+        /* Skills tags */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: rgba(255,255,255,0.08);
+            color: var(--text-primary);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        /* Languages */
+        .lang-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .lang-card:hover {
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .lang-ring {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 12px;
+        }
+
+        .lang-ring .bg { fill: none; stroke: rgba(255,255,255,0.06); stroke-width: 6; }
+        .lang-ring .fill { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 1.5s ease; }
+
+        .lang-name {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .lang-level {
+            color: var(--text-dim);
+            font-size: 0.8rem;
+        }
+
+        /* Education */
+        .edu-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .edu-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .edu-institution {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .edu-period {
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+        }
+
+        .edu-details {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        /* Contact section */
+        .contact-section {
+            text-align: center;
+            padding: 120px 5%;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .contact-link:hover {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+        }
+
+        .contact-link svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 5%;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: var(--text-dim);
+            font-size: 0.8rem;
+        }
+
+        /* Divider */
+        .section-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 0 5%;
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-nav { display: none; }
+            .case-grid { grid-template-columns: 1fr; }
+            .before-after-grid { grid-template-columns: 1fr; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .case-study { padding: 28px; }
+            .section { padding: 60px 5%; }
+        }
+
+        /* Hamburger mobile */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- Header -->
+<header>
+    <div class="logo">bartelt.</div>
+    <nav class="header-nav">
+        <a href="#experience">Experience</a>
+        <a href="#case-studies">Case Studies</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#connect" class="header-cta">Get in touch</a>
+    </nav>
+    <button class="mobile-menu-btn" onclick="document.querySelector('.header-nav').style.display = this.dataset.open ? 'none' : 'flex'; this.dataset.open = !this.dataset.open;">☰</button>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+    <p class="hero-eyebrow fade-up">Information & Knowledge Specialist</p>
+    <h1 class="fade-up">Turning unstructured data into searchable intelligence.</h1>
+    <p class="fade-up">8+ years transforming complex information ecosystems into organized, accessible, and AI-ready knowledge architectures. From archival collections to digital taxonomies.</p>
+    <a href="#case-studies" class="hero-cta fade-up">
+        View Case Studies
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+</section>
+
+<!-- Impact Metrics -->
+<section class="section" id="impact">
+    <div class="metrics-row fade-up">
+        <div class="metric-card">
+            <div class="metric-value">8+</div>
+            <div class="metric-label">Years in Information Science</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-value">50+</div>
+            <div class="metric-label">Decision Branches Mapped</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-value">6</div>
+            <div class="metric-label">Digital Repository Tools Mastered</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-value">2</div>
+            <div class="metric-label">Languages (PT Native + EN Proficient)</div>
+        </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Experience -->
+<section class="section" id="experience">
+    <p class="section-label fade-up">Experience</p>
+    <h2 class="section-title fade-up">Core professional trajectory</h2>
+    <p class="section-subtitle fade-up">A career built on organizing, classifying, and making information findable and actionable across diverse industries.</p>
+
+    <div class="cards-grid">
+        <div class="card fade-up">
+            <span class="card-tag">Agência TeamWorker · Freelance</span>
+            <h3>Information Management Consultant</h3>
+            <div class="card-period">Aug 2022 – Feb 2026 · 3 yrs 7 mos · Remote</div>
+            <p>Standardized SOPs for telemarketing operations, classified content thematically for digital platforms, and mapped 50+ decision-tree branches from image flowcharts into structured Excel models for interactive scripts.</p>
+        </div>
+        <div class="card fade-up">
+            <span class="card-tag">Itaú Social · Freelance</span>
+            <h3>Information Management & Data Analyst</h3>
+            <div class="card-period">Apr 2024 – Aug 2024 · 5 mos · Remote</div>
+            <p>Created strategic presentations aligned with project goals. Conducted qualitative and quantitative analyses to identify documentation inconsistencies. Structured visual content for stakeholder communication.</p>
+        </div>
+        <div class="card fade-up">
+            <span class="card-tag">Instituto Camila e Luiz Taliberti · Internship</span>
+            <h3>Digital Collections & Metadata Specialist</h3>
+            <div class="card-period">Sep 2020 – Aug 2022 · 2 yrs · Remote</div>
+            <p>Managed digital collections using DSpace, Omeka, Tainacan, and TemaTres. Created controlled vocabularies and thesauri. Improved findability and accessibility of digital content.</p>
+        </div>
+        <div class="card fade-up">
+            <span class="card-tag">BASF · Internship</span>
+            <h3>Archival & Records Management Specialist</h3>
+            <div class="card-period">Sep 2018 – Aug 2020 · 2 yrs · Hybrid</div>
+            <p>Managed regulatory documentation for agricultural products. Reorganized archive collections, standardized nomenclature, supported document migration, and ensured confidential data security.</p>
+        </div>
+        <div class="card fade-up">
+            <span class="card-tag">Assembleia Legislativa do Estado de SP · Internship</span>
+            <h3>Library & Information Services</h3>
+            <div class="card-period">Sep 2017 – Jun 2018 · 10 mos · On-site</div>
+            <p>Catalogued and classified collections in the Alexandria system. Managed legislative databases, indexed norms and regulations, and maintained the Digital Library.</p>
+        </div>
+        <div class="card fade-up">
+            <span class="card-tag">Marmac Dublagens · Freelance</span>
+            <h3>Translation & Localization Specialist</h3>
+            <div class="card-period">Dec 2015 – Jul 2016 · 8 mos · Remote</div>
+            <p>Translated and localized scripts for films, TV series, and animations from English to Brazilian Portuguese. Ensured cultural and stylistic precision for professional dubbing.</p>
+        </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Case Studies -->
+<section class="section" id="case-studies">
+    <p class="section-label fade-up">Case Studies</p>
+    <h2 class="section-title fade-up">Real-world impact, structured</h2>
+    <p class="section-subtitle fade-up">Three projects that demonstrate how information science skills translate into measurable organizational value.</p>
+
+    <!-- Case Study 1 -->
+    <div class="case-study fade-up">
+        <div class="case-number">Case Study 01</div>
+        <h3>Flowchart Logic Engineering — From Chaos to Structure</h3>
+        <div class="case-study-subtitle">Agência TeamWorker · Content Classification & Decision Tree Mapping</div>
+
+        <div class="case-grid">
+            <div class="case-block">
+                <h4>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    Challenge
+                </h4>
+                <p>Telemarketing scripts existed only as static image-based flowcharts with 50+ scenario branches. Operators struggled with slow lookup times and frequent errors navigating complex decision trees.</p>
+            </div>
+            <div class="case-block">
+                <h4>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Approach
+                </h4>
+                <ul>
+                    <li>Decomposed visual flowcharts into logical components</li>
+                    <li>Created a taxonomy of scenarios with thematic categories</li>
+                    <li>Transcribed into structured Excel with conditional navigation</li>
+                    <li>Standardized language following internal SOPs</li>
+                    <li>Validated with multidisciplinary team review</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Before / After -->
+        <div class="before-after-grid">
+            <div class="ba-panel">
+                <div class="ba-header">
+                    <span class="dot" style="background:#ff453a;"></span>
+                    <span class="dot" style="background:#ffbd2e;"></span>
+                    <span class="dot" style="background:#27c93f;"></span>
+                    <span style="margin-left:8px; color: var(--text-dim);">Before: Static flowchart</span>
+                </div>
+                <div class="ba-content before-content">
+[IMG_FLOWCHART_v3_FINAL_final2.jpg]<br>
+├── Branch_A → ??? (illegible)<br>
+├── Branch_B → see_page_12.pdf<br>
+├── Branch_C → "ask supervisor"<br>
+├── ...30+ more branches...<br>
+└── ERROR: operator_confused.log<br>
+<br>
+⚠ Avg lookup time: ~45 seconds<br>
+⚠ Error rate: HIGH
+                </div>
+            </div>
+            <div class="ba-panel">
+                <div class="ba-header">
+                    <span class="dot" style="background:#ff453a;"></span>
+                    <span class="dot" style="background:#ffbd2e;"></span>
+                    <span class="dot" style="background:#27c93f;"></span>
+                    <span style="margin-left:8px; color: var(--text-dim);">After: Structured navigation</span>
+                </div>
+                <div class="ba-content after-content">
+{<br>
+&nbsp; "scenario": "Policy_Renewal",<br>
+&nbsp; "step": 2.4,<br>
+&nbsp; "status": "active",<br>
+&nbsp; "script": "Confirm client ID → Check policy status",<br>
+&nbsp; "next_if_yes": "Node_12",<br>
+&nbsp; "next_if_no": "Node_34",<br>
+&nbsp; "branches_mapped": 50<br>
+}<br>
+<br>
+✓ Avg lookup time: ~8 seconds<br>
+✓ Error rate: LOW
+                </div>
+            </div>
+        </div>
+
+        <!-- Metrics -->
+        <div style="margin-top:24px;">
+            <div class="metric-bar-row">
+                <div class="metric-bar-label"><span>Branches Mapped & Structured</span><span>50+</span></div>
+                <div class="metric-bar-bg"><div class="metric-bar-fill" data-width="100%"></div></div>
+            </div>
+            <div class="metric-bar-row">
+                <div class="metric-bar-label"><span>Lookup Time Reduction</span><span>~82%</span></div>
+                <div class="metric-bar-bg"><div class="metric-bar-fill" data-width="82%"></div></div>
+            </div>
+            <div class="metric-bar-row">
+                <div class="metric-bar-label"><span>SOP Standardization</span><span>100%</span></div>
+                <div class="metric-bar-bg"><div class="metric-bar-fill" data-width="100%"></div></div>
+            </div>
+        </div>
+
+        <div class="case-tags">
+            <span class="case-tag">Content Classification</span>
+            <span class="case-tag">Decision Trees</span>
+            <span class="case-tag">SOP Standardization</span>
+            <span class="case-tag tool">Excel</span>
+            <span class="case-tag tool">Process Mapping</span>
+        </div>
+    </div>
+
+    <!-- Case Study 2 -->
+    <div class="case-study fade-up">
+        <div class="case-number">Case Study 02</div>
+        <h3>Digital Collection Governance & Metadata Architecture</h3>
+        <div class="case-study-subtitle">Instituto Camila e Luiz Taliberti · Digital Repository & Findability</div>
+
+        <div class="case-grid">
+            <div class="case-block">
+                <h4>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    Challenge
+                </h4>
+                <p>A cultural memory institute's digital archives were fragmented across multiple systems with no standardized metadata, making historical resources nearly impossible to discover or access efficiently.</p>
+            </div>
+            <div class="case-block">
+                <h4>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Approach
+                </h4>
+                <ul>
+                    <li>Selected and deployed DSpace, Omeka, Tainacan, and TemaTres</li>
+                    <li>Built controlled vocabularies and thematic thesauri</li>
+                    <li>Applied FRBR, MARC, and ISBD metadata standards</li>
+                    <li>Conducted comprehensive bibliographic normalization</li>
+                    <li>Implemented accessibility and navigation enhancements</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="before-after-grid">
+            <div class="ba-panel">
+                <div class="ba-header">
+                    <span class="dot" style="background:#ff453a;"></span>
+                    <span class="dot" style="background:#ffbd2e;"></span>
+                    <span class="dot" style="background:#27c93f;"></span>
+                    <span style="margin-left:8px; color: var(--text-dim);">Before: Fragmented archives</span>
+                </div>
+                <div class="ba-content before-content">
+/archives/<br>
+├── docs_old/<br>
+│&nbsp;&nbsp; ├── scan_001.tiff (no metadata)<br>
+│&nbsp;&nbsp; ├── photo_collection_??.zip<br>
+│&nbsp;&nbsp; └── untitled_folder_3/<br>
+├── legacy_db/ (corrupted index)<br>
+└── README_TODO.txt<br>
+<br>
+⚠ Search: 0 results found<br>
+⚠ Accessibility: FAIL
+                </div>
+            </div>
+            <div class="ba-panel">
+                <div class="ba-header">
+                    <span class="dot" style="background:#ff453a;"></span>
+                    <span class="dot" style="background:#ffbd2e;"></span>
+                    <span class="dot" style="background:#27c93f;"></span>
+                    <span style="margin-left:8px; color: var(--text-dim);">After: Structured repository</span>
+                </div>
+                <div class="ba-content after-content">
+Collection: Memory_Center<br>
+├── Metadata: MARC21 + Dublin Core<br>
+├── Thesaurus: 240+ controlled terms<br>
+├── Index: Full-text searchable<br>
+├── Access: WCAG 2.1 compliant<br>
+└── Platforms: DSpace + Omeka + Tainacan<br>
+<br>
+✓ Search: Instant results<br>
+✓ Findability: EXCELLENT
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top:24px;">
+            <div class="metric-bar-row">
+                <div class="metric-bar-label"><span>Collection Centralization</span><span>100%</span></div>
+                <div class="metric-bar-bg"><div class="metric-bar-fill" data-width="100%"></div></div>
+            </div>
+            <div class="metric-bar-row">
+                <div class="metric-bar-label"><span>Findability Score</span><span>Excellent</span></div>
+                <div class="metric-bar-bg"><div class="metric-bar-fill" data-width="95%"></div></div>
+            </div>
+            <div class="metric-bar-row">
+                <div class="metric-bar-label"><span>Metadata Coverage</span><span>100%</span></div>
+                <div class="metric-bar-bg"><div class="metric-bar-fill" data-width="100%"></div></div>
+            </div>
+        </div>
+
+        <div class="case-tags">
+            <span class="case-tag">Metadata Standards</span>
+            <span class="case-tag">Controlled Vocabularies</span>
+            <span class="case-tag">Digital Preservation</span>
+            <span class="case-tag tool">DSpace</span>
+            <span class="case-tag tool">Omeka</span>
+            <span class="case-tag tool">Tainacan</span>
+            <span class="case-tag tool">TemaTres</span>
+        </div>
+    </div>
+
+    <!-- Case Study 3 -->
+    <div class="case-study fade-up">
+        <div class="case-number">Case Study 03</div>
+        <h3>Regulatory Document Governance & Confidential Data Security</h3>
+        <div class="case-study-subtitle">BASF Agro Division · Archival Reorganization & Compliance</div>
+
+        <div class="case-grid">
+            <div class="case-block">
+                <h4>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    Challenge
+                </h4>
+                <p>BASF's Agro Regulatory Division had redundant archive collections, inconsistent digital file naming, and required a secure migration of physical documents to digital while maintaining regulatory compliance for pesticide portfolio documentation.</p>
+            </div>
+            <div class="case-block">
+                <h4>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Approach
+                </h4>
+                <ul>
+                    <li>Reorganized and pruned archive collections to eliminate redundancies</li>
+                    <li>Standardized digital file and folder nomenclature</li>
+                    <li>Created descriptive and thematic representations for management DBs</li>
+                    <li>Supported physical-to-digital migration with full traceability</li>
+                    <li>Implemented confidential data security protocols</li>
+                    <li>Designed and delivered training on information management systems</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="before-after-grid">
+            <div class="ba-panel">
+                <div class="ba-header">
+                    <span class="dot" style="background:#ff453a;"></span>
+                    <span class="dot" style="background:#ffbd2e;"></span>
+                    <span class="dot" style="background:#27c93f;"></span>
+                    <span style="margin-left:8px; color: var(--text-dim);">Before: Naming chaos</span>
+                </div>
+                <div class="ba-content before-content">
+/agro_shared_drive/<br>
+├── FINAL_report_v2_REAL_final.docx<br>
+├── Copy of Copy of data (1).xlsx<br>
+├── pesticide_docs_OLD/<br>
+│&nbsp;&nbsp; ├── João_backup_2019/<br>
+│&nbsp;&nbsp; └── DO_NOT_DELETE/<br>
+├── new folder (7)/<br>
+└── temp_URGENT.pdf<br>
+<br>
+⚠ Naming convention: NONE<br>
+⚠ Compliance risk: HIGH
+                </div>
+            </div>
+            <div class="ba-panel">
+                <div class="ba-header">
+                    <span class="dot" style="background:#ff453a;"></span>
+                    <span class="dot" style="background:#ffbd2e;"></span>
+                    <span class="dot" style="background:#27c93f;"></span>
+                    <span style="margin-left:8px; color: var(--text-dim);">After: Standardized & secure</span>
+                </div>
+                <div class="ba-content after-content">
+/agro_regulatory/<br>
+├── products/<br>
+│&nbsp;&nbsp; ├── PRD-001_herbicide-alpha_reg-2020.pdf<br>
+│&nbsp;&nbsp; ├── PRD-002_fungicide-beta_reg-2021.pdf<br>
+│&nbsp;&nbsp; └── PRD-003_insecticide-gamma_reg-2022.pdf<br>
+├── compliance/<br>
+│&nbsp;&nbsp; └── audit_trail_2024.log<br>
+└── access_policy.md [RESTRICTED]<br>
+<br>
+✓ Naming: ISO standardized<br>
+✓ Compliance: VERIFIED
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top:24px;">
+            <div class="metric-bar-row">
+                <div class="metric-bar-label"><span>Redundancy Elimination</span><span>100%</span></div>
+                <div class="metric-bar-bg"><div class="metric-bar-fill" data-width="100%"></div></div>
+            </div>
+            <div class="metric-bar-row">
+                <div class="metric-bar-label"><span>Nomenclature Standardization</span><span>100%</span></div>
+                <div class="metric-bar-bg"><div class="metric-bar-fill" data-width="100%"></div></div>
+            </div>
+            <div class="metric-bar-row">
+                <div class="metric-bar-label"><span>Regulatory Compliance</span><span>Maintained</span></div>
+                <div class="metric-bar-bg"><div class="metric-bar-fill" data-width="100%"></div></div>
+            </div>
+        </div>
+
+        <div class="case-tags">
+            <span class="case-tag">Records Classification</span>
+            <span class="case-tag">Data Security</span>
+            <span class="case-tag">Document Migration</span>
+            <span class="case-tag">Regulatory Compliance</span>
+            <span class="case-tag tool">Management Databases</span>
+            <span class="case-tag tool">Training Design</span>
+        </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Skills -->
+<section class="section" id="skills">
+    <p class="section-label fade-up">Expertise</p>
+    <h2 class="section-title fade-up">Technical skills & tools</h2>
+    <p class="section-subtitle fade-up">A deep toolkit for organizing, classifying, and managing information at scale.</p>
+
+    <div class="skills-grid fade-up">
+        <span class="skill-tag">Content Classification</span>
+        <span class="skill-tag">Metadata Management</span>
+        <span class="skill-tag">Taxonomy & Ontology Design</span>
+        <span class="skill-tag">Archival Management</span>
+        <span class="skill-tag">Digital Repository Management</span>
+        <span class="skill-tag">Records Classification</span>
+        <span class="skill-tag">Data Governance</span>
+        <span class="skill-tag">FRBR / MARC / ISBD</span>
+        <span class="skill-tag">Dublin Core</span>
+        <span class="skill-tag">Controlled Vocabularies</span>
+        <span class="skill-tag">Thesaurus Design</span>
+        <span class="skill-tag">Technical Writing</span>
+        <span class="skill-tag">SOP Standardization</span>
+        <span class="skill-tag">Document Migration</span>
+        <span class="skill-tag">Information Architecture</span>
+        <span class="skill-tag">Bibliographic Normalization</span>
+        <span class="skill-tag">Translation EN↔PT-BR</span>
+        <span class="skill-tag">Localization</span>
+        <span class="skill-tag">Historical Research</span>
+        <span class="skill-tag">Preservation Methodologies</span>
+        <span class="skill-tag">DSpace</span>
+        <span class="skill-tag">Omeka</span>
+        <span class="skill-tag">Tainacan</span>
+        <span class="skill-tag">TemaTres</span>
+        <span class="skill-tag">Gnuteca</span>
+        <span class="skill-tag">Microsoft Excel</span>
+        <span class="skill-tag">PowerPoint</span>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Languages -->
+<section class="section" id="languages">
+    <p class="section-label fade-up">Languages</p>
+    <h2 class="section-title fade-up">Multilingual communication</h2>
+    <div style="height:20px;"></div>
+    <div class="cards-grid fade-up" style="max-width:600px;">
+        <div class="lang-card">
+            <svg class="lang-ring" viewBox="0 0 36 36">
+                <circle class="bg" cx="18" cy="18" r="14"/>
+                <circle class="fill" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="0" transform="rotate(-90 18 18)"/>
+            </svg>
+            <div class="lang-name">Portuguese</div>
+            <div class="lang-level">Native Speaker</div>
+        </div>
+        <div class="lang-card">
+            <svg class="lang-ring" viewBox="0 0 36 36">
+                <circle class="bg" cx="18" cy="18" r="14"/>
+                <circle class="fill" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="17.59" transform="rotate(-90 18 18)"/>
+            </svg>
+            <div class="lang-name">English</div>
+            <div class="lang-level">Proficient — B2/C1</div>
+        </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Education -->
+<section class="section" id="education">
+    <p class="section-label fade-up">Education</p>
+    <h2 class="section-title fade-up">Academic foundation</h2>
+    <div style="height:20px;"></div>
+    <div class="cards-grid fade-up" style="max-width:800px;">
+        <div class="edu-card">
+            <h3>Bachelor's Degree in Library & Information Science</h3>
+            <div class="edu-institution">Escola de Comunicações e Artes — ECA-USP</div>
+            <div class="edu-period">2017 – 2021</div>
+            <div class="edu-details">Specialization in audiovisual information, metadata standards (FRBR, MARC, ISBD), digital repository management, and cultural collection preservation. Scientific initiation research on video archives and streaming platforms.</div>
+        </div>
+        <div class="edu-card">
+            <h3>Technical Degree in Library Science</h3>
+            <div class="edu-institution">ETEC Parque da Juventude</div>
+            <div class="edu-period">2015</div>
+            <div class="edu-details">Focus on digital humanities, AI applied to cataloguing, collection development, conservation, preservation and restoration. Entrepreneurship in information science.</div>
+        </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Research -->
+<section class="section" id="research">
+    <p class="section-label fade-up">Research</p>
+    <h2 class="section-title fade-up">Academic projects</h2>
+    <div style="height:20px;"></div>
+    <div class="cards-grid fade-up" style="max-width:800px;">
+        <div class="card">
+            <span class="card-tag">Capstone · ECA-USP · 2021</span>
+            <h3>User Studies in the Era of Digital Streaming Platforms</h3>
+            <p>Explored informational demand transformation following the decline of video rental stores in Brazil. Supervised by Prof. Dr. Francisco Carlos Paletta.</p>
+        </div>
+        <div class="card">
+            <span class="card-tag">Scientific Initiation · ECA-USP · 2018–2019</span>
+            <h3>Video Archives in Library & Information Science Literature</h3>
+            <p>Investigated the role of information professionals in video rental collections. Supervised by Prof. Dr. Marivalde Moacir Francelin.</p>
+        </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Connect -->
+<section class="contact-section" id="connect">
+    <p class="section-label fade-up">Connect</p>
+    <h2 class="section-title fade-up" style="text-align:center;">Let's build something meaningful together.</h2>
+    <p class="fade-up" style="color:var(--text-secondary); font-size:1.1rem; max-width:500px; margin:0 auto;">Open to remote international opportunities in archival management, AI training data, taxonomy design, and information architecture.</p>
+    
+    <div class="contact-links fade-up">
+        <a href="mailto:barteltllet@gmail.com" class="contact-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,4 12,13 2,4"/></svg>
+            Email
+        </a>
+        <a href="https://linkedin.com/in/rebeccabartelt" target="_blank" class="contact-link">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+        </a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Ana Rebecca Bartelt. Crafted with precision.</p>
+</footer>
+
+<script>
+// Background Animation: Floating document/classification nodes
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight * 3;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Node {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.3;
+        this.vy = (Math.random() - 0.5) * 0.3;
+        this.size = Math.random() * 2 + 0.5;
+        // Symbols representing classification/metadata/taxonomy
+        this.type = Math.floor(Math.random() * 4); // 0=dot, 1=square, 2=diamond, 3=cross
+    }
+    update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0) this.x = canvas.width;
+        if (this.x > canvas.width) this.x = 0;
+        if (this.y < 0) this.y = canvas.height;
+        if (this.y > canvas.height) this.y = 0;
+    }
+    draw() {
+        ctx.fillStyle = 'rgba(255,255,255,0.6)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+        ctx.lineWidth = 0.5;
+        const s = this.size;
+        
+        switch(this.type) {
+            case 0: // dot (data point)
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, s, 0, Math.PI * 2);
+                ctx.fill();
+                break;
+            case 1: // small square (document)
+                ctx.fillRect(this.x - s, this.y - s, s * 2, s * 2);
+                break;
+            case 2: // diamond (classification node)
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y - s * 1.5);
+                ctx.lineTo(this.x + s, this.y);
+                ctx.lineTo(this.x, this.y + s * 1.5);
+                ctx.lineTo(this.x - s, this.y);
+                ctx.closePath();
+                ctx.fill();
+                break;
+            case 3: // cross (metadata tag)
+                ctx.beginPath();
+                ctx.moveTo(this.x - s, this.y);
+                ctx.lineTo(this.x + s, this.y);
+                ctx.moveTo(this.x, this.y - s);
+                ctx.lineTo(this.x, this.y + s);
+                ctx.stroke();
+                break;
+        }
+    }
+}
+
+const nodes = [];
+for (let i = 0; i < 100; i++) nodes.push(new Node());
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    nodes.forEach((node, i) => {
+        node.update();
+        node.draw();
+        
+        // Draw connections (taxonomy links)
+        for (let j = i + 1; j < nodes.length; j++) {
+            const dx = node.x - nodes[j].x;
+            const dy = node.y - nodes[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 120) {
+                ctx.strokeStyle = `rgba(255,255,255,${(1 - dist / 120) * 0.15})`;
+                ctx.lineWidth = 0.5;
+                ctx.beginPath();
+                ctx.moveTo(node.x, node.y);
+                ctx.lineTo(nodes[j].x, nodes[j].y);
+                ctx.stroke();
+            }
+        }
+    });
+    
+    requestAnimationFrame(animate);
+}
+animate();
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Animate metric bars on scroll
+const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.width = entry.target.dataset.width;
+        }
+    });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.metric-bar-fill').forEach(bar => {
+    bar.style.width = '0%';
+    barObserver.observe(bar);
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            window.scrollTo({
+                top: target.offsetTop - 80,
+                behavior: 'smooth'
+            });
+        }
+    });
+});
+
+// Active nav highlight
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.header-nav a:not(.header-cta)');
+
+window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+        const top = section.offsetTop - 100;
+        if (scrollY >= top) current = section.id;
+    });
+    navLinks.forEach(link => {
+        link.style.color = link.getAttribute('href') === '#' + current ? '#fff' : '';
+    });
+});
+</script>
+
+</body>
+</html>
